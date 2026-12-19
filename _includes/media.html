@@ -1,0 +1,5 @@
+{%- comment -%} A zoomable image slot. Params: src, alt, fit, height, class {%- endcomment -%}
+<button class="media {{ include.class }}" type="button" data-zoom="{{ include.src | relative_url }}" data-alt="{{ include.alt | escape }}"{% if include.height %} style="--h:{{ include.height }}px"{% endif %}>
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" style="object-fit:{{ include.fit | default: 'cover' }}">
+  <span class="media__zoom mono" aria-hidden="true">Zoom +</span>
+</button>

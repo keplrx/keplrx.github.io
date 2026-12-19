@@ -1,0 +1,12 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <p class="footer__links">
+      <a href="mailto:{{ site.data.site.email }}" data-email>Email ↗</a>
+      <a href="{{ site.data.site.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="#top" data-top>{{ include.top_label | default: 'Back to top' }} ↑</a>
+    </p>
+    <p class="mono soft">{{ site.data.site.name }} · Drawn to spec · {{ site.time | date: '%Y' }}</p>
+    <p class="mono soft">{{ include.sheet }}</p>
+  </div>
+  <button class="footer__grid mono" type="button" data-grid-toggle aria-pressed="false">Show grid <kbd>G</kbd></button>
+</footer>

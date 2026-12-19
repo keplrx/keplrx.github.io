@@ -1,0 +1,98 @@
+# Everything on the home page that isn't a project, a feed post or an emcee gig.
+name: Nash
+full_name: Nash Madrid
+email: nashc.mad@gmail.com
+linkedin: https://www.linkedin.com/in/nash-madrid/
+status: Open to new projects
+
+hero:
+  kicker: Cover sheet · Drawing set 2026 · Rev A
+  headline: Product designer. I design objects, and the screens and services that go with them.
+  subline: Experience & Product Design at Singapore Polytechnic.
+  image: /assets/img/nash-headshot.jpg
+  image_alt: Portrait of Nash
+  title_block:
+    - label: Designer
+      value: Nash
+    - label: Discipline
+      value: Experience & product design
+    - label: Status
+      value: Open to new projects
+      accent: true
+    - label: Based
+      value: Singapore
+    - label: Sheets
+      value: 00 to 02
+
+disciplines:
+  - letter: P
+    title: Physical products
+    text: Things people keep on a desk or in a bag. I sketch them, model them in Rhino and 3D print them.
+    link_label: See NC-01 Nudge Nudge
+    link: /nudge-nudge/
+  - letter: D
+    title: Apps and screens
+    text: "The screen side: flows, interfaces and prototypes. I used to write code, so I think about how it'll actually get built."
+    link_label: See NC-02 CoLab
+    link: /colab/
+
+showreel:
+  title: Showreel 2026
+  intro: Eighty seconds of hosting, interviews, voice-over and the videos I shoot and edit. Pick a chapter to jump straight to it.
+  video: /assets/video/showreel-2026.mp4
+  poster: /assets/img/showreel-poster.jpg
+  chapters:
+    - time: 0
+      label: Intro
+    - time: 3
+      label: SP Open House 2026 in 2 hours
+      role: On-camera host
+    - time: 15
+      label: What business would you start with $1,000?
+      role: Street interviewer
+    - time: 23
+      label: "Mission: explore SP using just riddles"
+      role: Voice-over
+    - time: 31
+      label: Stages I've hosted
+      role: Emcee
+    - time: 38
+      label: Project Dream Big workshops
+      role: Youth workshops
+    - time: 46
+      label: SPSU Festival 2025
+      role: Shot, directed, edited
+    - time: 54
+      label: SPotlight auditions
+      role: Shot, directed, edited
+    - time: 62
+      label: Appreciation Days
+      role: Shot, directed, edited
+    - time: 71
+      label: Posts, posters and stories
+      role: Design
+
+feed_intro: "Stuff I've made for Singapore Poly, the SP Students' Union, MAD Club, SP Dragon Boat and YCS Dream Big. Sometimes I'm behind the camera, sometimes I'm in front of it, and sometimes I'm just doing the design."
+
+emcee_intro: "I also host. A concert at the Esplanade, a festival stage at *SCAPE, a gala dinner and workshops for secondary school students."
+
+about:
+  heading: I used to build apps. Now I design what they are for.
+  image: /assets/img/nash-about.jpg
+  image_alt: Nash standing by a quarry lake
+  how_i_work:
+    - Sketch on paper as a team first, so weak ideas die before anyone opens Figma.
+    - Build prototypes with real logic, so coins, achievements and states behave like the real thing.
+    - Test with real people, then rewrite whatever they didn't understand.
+  tools:
+    - label: Design
+      value: Figma, FigJam, Adobe XD, Illustrator, Canva
+    - label: Making
+      value: Rhino, 3D printing, Blender, studio photography
+    - label: Building
+      value: Flutter, web
+
+signoff:
+  heading: Got a brief? Let us draw it up.
+  text: Approve sends an email, Request changes opens LinkedIn.
+  checked_by: Your company

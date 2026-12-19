@@ -1,0 +1,26 @@
+# Site settings. Most text lives in _data/ and _projects/ so it can be edited in Pages CMS.
+title: Nash Madrid
+description: Product designer in Singapore. I design objects, and the screens and services that go with them.
+url: "https://keplrx.github.io"
+baseurl: ""
+lang: en-GB
+
+collections:
+  projects:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - CONTENT-GUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - .pages.yml
+  - vendor

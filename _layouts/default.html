@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign page_title = site.title -%}
+  {%- if page.title and page.layout != 'home' -%}{%- assign page_title = page.title | append: ' · ' | append: site.title -%}{%- endif -%}
+  {%- assign page_desc = page.search_description | default: page.description | default: site.description -%}
+  {%- assign page_img = page.header_image | default: site.data.site.hero.image -%}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_desc | strip_html | escape }}">
+  <meta name="theme-color" content="#f3f1ec">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | strip_html | escape }}">
+  <meta property="og:image" content="{{ page_img | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-{{ page.layout }}">
+  <a class="skip mono" href="#main">Skip to content</a>
+  <div class="frame">
+    <div class="zone-ruler" aria-hidden="true">
+      {%- for n in (1..6) -%}<span>{{ n }}</span>{%- endfor -%}
+      <i class="zone-ruler__progress" data-progress></i>
+    </div>
+    <div class="zone-letters" aria-hidden="true">
+      {%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L" | split: "," -%}
+      {%- for l in letters -%}<span>{{ l }}</span>{%- endfor -%}
+    </div>
+    <div class="sheet">
+      <div class="guides" aria-hidden="true">{%- for n in (1..12) -%}<i></i>{%- endfor -%}</div>
+      {%- assign sheet_label = page.sheet_label -%}
+      {%- assign footer_sheet = page.footer_sheet -%}
+      {%- if page.collection == 'projects' -%}
+        {%- assign all_projects = site.projects | sort: 'order' -%}
+        {%- assign last_project = all_projects | last -%}
+        {%- assign sheet_label = 'Sheet ' | append: page.number | append: ' · Rev C' -%}
+        {%- assign footer_sheet = 'Sheet ' | append: page.number | append: ' of ' | append: last_project.number -%}
+      {%- endif -%}
+      {% include nav.html sheet=sheet_label %}
+      <main id="main">
+        {{ content }}
+      </main>
+      {% include footer.html sheet=footer_sheet top_label=page.top_label %}
+    </div>
+  </div>
+
+  <dialog class="viewer" data-viewer aria-label="Viewer">
+    <div class="viewer__card">
+      <div class="viewer__media" data-viewer-media></div>
+      <div class="viewer__info" data-viewer-info></div>
+      <button class="viewer__close mono" type="button" data-viewer-close aria-label="Close">Close ✕</button>
+    </div>
+  </dialog>
+  <div class="toast mono" data-toast role="status" aria-live="polite"></div>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

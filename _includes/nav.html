@@ -1,0 +1,16 @@
+{%- assign home = '/' | relative_url -%}
+{%- if page.layout == 'home' -%}{%- assign home = '' -%}{%- endif -%}
+<header class="nav" id="top">
+  <a class="nav__cell nav__brand" href="{{ '/' | relative_url }}" aria-label="Nash, home">
+    <strong>{{ site.data.site.name }}</strong><span class="mono soft">Drawn to spec</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a class="nav__cell" href="{{ home }}#work">Work</a>
+    <a class="nav__cell" href="{{ home }}#about">About</a>
+    <a class="nav__cell" href="{{ home }}#contact">Contact</a>
+  </nav>
+  <a class="nav__cell nav__status" href="mailto:{{ site.data.site.email }}?subject=Hello%20Nash" data-email>
+    <i class="dot" aria-hidden="true"></i><span>{{ site.data.site.status }}</span>
+  </a>
+  <span class="nav__cell nav__sheet mono" data-sheet-label aria-live="polite">{{ include.sheet }}</span>
+</header>

@@ -1,0 +1,227 @@
+# Social posts. Images live in assets/img/feed/<id>-tile.jpg and <id>-1.jpg, <id>-2.jpg...
+# Reels need assets/video/feed/<id>.mp4 and assets/img/feed/<id>-poster.jpg.
+# featured: true shows the post before 'Show all' is pressed.
+- id: spsu-festival-reel
+  title: SPSU Festival 2025 promo
+  account: '@spstudentsunion'
+  date: 7 Nov 2025
+  team: SPSU
+  type: reel
+  slides: 0
+  roles:
+  - Shot
+  - Directed
+  - Edited
+  caption: The promo reel for SPSU Festival 2025 at Heartbeat@T16 on 12 November. This is the piece I'm proudest of so far.
+  instagram: https://www.instagram.com/reel/DQvgnPLkXua/
+  featured: true
+- id: madc-caste-2025
+  title: 'CASTE 2025: Ho-Ho Home Alone'
+  account: '@madc.sp'
+  date: 20 Nov 2025
+  team: MADC
+  type: carousel
+  slides: 2
+  roles:
+  - Planning
+  - Layout
+  - Design
+  caption: Invite for CASTE 2025, MAD Club's end-of-semester night for Year 1s on 12 December. I planned the post and designed both slides.
+  instagram: https://www.instagram.com/p/DRRrdwnDwSb/
+  featured: true
+- id: sp-influencer-openhouse
+  title: SP Open House in 2 hours
+  account: '@singaporepoly'
+  date: 8 Jan 2026
+  team: SP
+  type: reel
+  slides: 0
+  roles:
+  - On-camera host
+  - Influencer collab
+  caption: A race around SP Open House 2026 for Singapore Poly's main account, where I took creator @bombiibii through the stops on camera.
+  instagram: https://www.instagram.com/reel/DTRadXVEqD5/
+  featured: true
+- id: sp-street-interview
+  title: What business would you start with $1,000?
+  account: '@singaporepoly'
+  date: 15 Jan 2026
+  team: SP
+  type: reel
+  slides: 0
+  roles:
+  - Street interviewer
+  caption: Street interviews at SP for the School of Business, asking visitors what they'd build with $1,000. Answers ranged from silver to AI toilet warmers.
+  instagram: https://www.instagram.com/reel/DTkURIDiREB/
+  featured: true
+- id: madc-subcomm-2025
+  title: Meet the 25/26 subcomm
+  account: '@madc.sp'
+  date: 30 Sep 2025
+  team: MADC
+  type: carousel
+  slides: 6
+  roles:
+  - Layout
+  - Design
+  caption: Beach-themed introduction of MAD Club's new subcommittee across six slides. I did the layout and design.
+  instagram: https://www.instagram.com/p/DPQT8Svj1TQ/
+  featured: true
+- id: spsu-appreciation-day
+  title: Thank you for donating
+  account: '@spstudentsunion'
+  date: 29 Oct 2025
+  team: SPSU
+  type: reel
+  slides: 0
+  roles:
+  - Shot
+  - Directed
+  - Edited
+  caption: A thank-you to everyone who donated clothes, announcing the Appreciation Days on 30 October and 6 November.
+  instagram: https://www.instagram.com/reel/DQYQdd3kajT/
+  featured: true
+- id: sp-modelling-jae
+  title: JAE 2026 campaign
+  account: '@singaporepoly'
+  date: 13 Jan 2026
+  team: SP
+  type: image
+  slides: 1
+  roles:
+  - Model
+  caption: Campaign image for Singapore Poly's JAE 2026 push, inviting applicants to visit campus and speak to counsellors. I modelled for the shoot.
+  instagram: https://www.instagram.com/p/DTciq35DIKt/
+  featured: true
+- id: ycs-dreams-s4
+  title: Engagement Session Four
+  account: '@ycs.dreambig'
+  date: Oct 2025
+  team: YCS
+  type: carousel
+  slides: 5
+  roles:
+  - Design
+  caption: Scrapbook-style recap carousel for =Dreams Engagement Session Four.
+  featured: true
+- id: spdb-sdbf-post
+  title: Singapore Dragon Boat Festival
+  account: SP Dragon Boat
+  date: Jul 2026
+  team: SPDB
+  type: carousel
+  slides: 4
+  roles:
+  - Design
+  caption: Race post for SP Dragon Boat at the Singapore Dragon Boat Festival, DB12 National Premier Opens.
+  featured: true
+- id: spsu-festival-poster
+  title: SPSU Festival 2025 poster
+  account: SP Students' Union
+  date: Nov 2025
+  team: SPSU
+  type: image
+  slides: 1
+  roles:
+  - Design (duo)
+  caption: 'Diner-themed poster for SPSU Festival 2025: live music, photo booth and free food at Heartbeat@T16. Designed with a teammate.'
+  featured: false
+- id: spsu-thrift-story
+  title: Thrift is here
+  account: SP Students' Union
+  date: 23 Jul 2025
+  team: SPSU
+  type: carousel
+  slides: 3
+  roles:
+  - Stories
+  - Design (duo)
+  caption: Instagram story set for the SPSU thrift at T11 Square, with the day, times and vendors. Designed with a teammate.
+  featured: false
+- id: sp-voiceover-riddles
+  title: Explore SP using just riddles
+  account: '@singaporepoly'
+  date: 14 Jan 2026
+  team: SP
+  type: reel
+  slides: 0
+  roles:
+  - Voice-over
+  caption: A riddle trail around campus for students still deciding on a course in JAE 2026. I voiced it.
+  instagram: https://www.instagram.com/reel/DThaxG_jwkR/
+  featured: false
+- id: spsu-spotlight-auditions
+  title: SPotlight auditions
+  account: '@spstudentsunion'
+  date: 12 Oct 2025
+  team: SPSU
+  type: reel
+  slides: 0
+  roles:
+  - Shot
+  - Directed
+  - Edited
+  caption: Audition call for SPotlight, SP's talent showcase, with auditions running from 21 to 24 October.
+  instagram: https://www.instagram.com/reel/DPsruXVESg_/
+  featured: false
+- id: spsu-sgt-banner
+  title: SPSU Spotlight banner
+  account: SP Students' Union
+  date: Sep 2025
+  team: SPSU
+  type: image
+  slides: 1
+  roles:
+  - Banner
+  - Design (duo)
+  caption: Theatre-stage banner for SPSU Spotlight, the talent showcase. Designed with a teammate.
+  banner: true
+  featured: false
+- id: ycs-dreams-s6
+  title: Engagement Session Six
+  account: '@ycs.dreambig'
+  date: Oct 2025
+  team: YCS
+  type: carousel
+  slides: 5
+  roles:
+  - Design
+  caption: Recap carousel for =Dreams Engagement Session Six, in the same scrapbook look as the rest of the series.
+  featured: false
+- id: spsu-festival-banner
+  title: SPSU Festival banner
+  account: SP Students' Union
+  date: Oct 2025
+  team: SPSU
+  type: image
+  slides: 1
+  roles:
+  - Banner
+  - Design (duo)
+  caption: Wide banner carrying the SPSU Festival diner look, from the jukebox to the gumball machine. Designed with a teammate.
+  banner: true
+  featured: false
+- id: spdb-pesta-day1
+  title: 'Pesta Sukan 2026: Day 1'
+  account: SP Dragon Boat
+  date: Jul 2026
+  team: SPDB
+  type: carousel
+  slides: 2
+  roles:
+  - Design
+  caption: Day 1 coverage post for SP Dragon Boat at Pesta Sukan 2026.
+  featured: false
+- id: spdb-pesta-banner
+  title: Pesta Sukan 2026 banner
+  account: SP Dragon Boat
+  date: Jul 2026
+  team: SPDB
+  type: image
+  slides: 1
+  roles:
+  - Banner
+  - Design
+  caption: Banner for SP Dragon Boat at Pesta Sukan 2026.
+  banner: true
+  featured: false

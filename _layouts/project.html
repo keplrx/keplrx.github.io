@@ -1,0 +1,147 @@
+---
+layout: default
+---
+{%- assign p = page -%}
+{%- comment -%} Work out which sections this project has, so the "01 / 05" numbers stay right when a section is empty. {%- endcomment -%}
+{%- assign sections = "overview,goal" | split: "," -%}
+{%- if p.process and p.process.size > 0 -%}{%- assign sections = sections | push: "process" -%}{%- endif -%}
+{%- if p.decisions and p.decisions.size > 0 -%}{%- assign sections = sections | push: "decisions" -%}{%- endif -%}
+{%- if p.handin or p.next_time -%}{%- assign sections = sections | push: "handin" -%}{%- endif -%}
+{%- assign total = sections.size | prepend: '0' | slice: -2, 2 -%}
+
+<section class="hero section" data-sheet="Sheet {{ p.number }} · Title block">
+  <div class="case-hero">
+    <div class="case-hero__text">
+      <p class="mono">{{ p.number }} · {{ p.kicker }} · {{ p.year }}</p>
+      <h1 class="case-hero__title">{{ p.title }}</h1>
+      <p class="case-hero__intro">{{ p.intro }}</p>
+    </div>
+    <dl class="case-spec">
+      <div><dt class="mono soft">Role</dt><dd>{{ p.role }}</dd></div>
+      <div><dt class="mono soft">Team</dt><dd>{{ p.team_size }}</dd></div>
+      <div><dt class="mono soft">Timeframe</dt><dd>{{ p.timeframe }}</dd></div>
+      <div><dt class="mono soft">Module</dt><dd>{{ p.module }}</dd></div>
+      <div><dt class="mono soft">Tools</dt><dd>{{ p.tools }}</dd></div>
+      <div><dt class="mono soft">Read time</dt><dd>{{ p.read_time }}</dd></div>
+    </dl>
+  </div>
+  {%- if p.header_image -%}
+  {% include media.html src=p.header_image alt=p.header_image_alt fit="contain" class="case-hero__media" %}
+  {%- if p.header_caption -%}<p class="mono soft">{{ p.header_caption }}</p>{%- endif -%}
+  {%- endif -%}
+</section>
+
+{%- for sec in sections -%}
+{%- assign n = forloop.index | prepend: '0' | slice: -2, 2 -%}
+{%- assign num = n | append: ' / ' | append: total -%}
+
+{%- case sec -%}
+{%- when "overview" -%}
+<section class="section case-overview" data-sheet="Sheet {{ p.number }} · Overview">
+  {% include divider.html number=num label="Overview" %}
+  <div class="case-block">
+    <p class="mono strong">Problem</p>
+    <p class="case-problem">{{ p.problem }}</p>
+  </div>
+  <div class="cols cols--wide">
+    <div class="case-block"><p class="mono strong">Who it's for</p><p class="case-lead">{{ p.who_its_for }}</p></div>
+    <div class="case-block"><p class="mono strong">What we made</p><p class="case-lead">{{ p.what_we_made }}</p></div>
+  </div>
+  {%- if p.stats -%}
+  <div class="case-block">
+    <p class="mono strong">Results</p>
+    <div class="stats">
+      {%- for st in p.stats -%}
+      <div class="stat reveal"><span class="doto accent stat__value" data-count="{{ st.value }}">{{ st.value }}</span><span class="soft">{{ st.label }}</span></div>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- endif -%}
+  {%- if p.team -%}
+  <div class="case-block">
+    <p class="mono strong">Team</p>
+    <ul class="team">
+      {%- for m in p.team -%}<li><strong>{{ m.name }}</strong><span>{{ m.role }}</span></li>{%- endfor -%}
+    </ul>
+  </div>
+  {%- endif -%}
+</section>
+
+{%- when "goal" -%}
+<section class="section" data-sheet="Sheet {{ p.number }} · Goal and outcome">
+  {% include divider.html number=num label="Goal and outcome" %}
+  <div class="cols">
+    <div class="panel reveal"><h2>Goal</h2><p>{{ p.goal }}</p></div>
+    <div class="panel panel--ink reveal"><h2>Outcome</h2><p>{{ p.outcome }}</p></div>
+  </div>
+</section>
+
+{%- when "process" -%}
+<section class="section section--process" data-sheet="Sheet {{ p.number }} · Process">
+  {% include divider.html number=num label="Process" %}
+  {%- for step in p.process -%}
+  <div class="step{% if step.image %} step--media{% endif %}{% cycle 'pr': '', ' step--flip' %} reveal">
+    <div class="step__text">
+      <p class="mono accent">Step {{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+      <h2 class="step__title">{{ step.title }}</h2>
+      <p class="soft">{{ step.text }}</p>
+    </div>
+    {%- if step.image -%}{% include media.html src=step.image alt=step.image_alt fit=step.fit class="step__media" %}{%- endif -%}
+  </div>
+  {%- endfor -%}
+</section>
+
+{%- when "decisions" -%}
+<section class="section" data-sheet="Sheet {{ p.number }} · Decisions">
+  {% include divider.html number=num label="Key decision" %}
+  <div class="decisions">
+    {%- for d in p.decisions -%}
+    <article class="decision reveal">
+      <p class="decision__head"><span class="mono strong">Decision {{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><i class="dot" aria-hidden="true"></i></p>
+      <h3>{{ d.question }}</h3>
+      <hr>
+      <p class="mono">Why</p><p class="mono panel-text">{{ d.why }}</p>
+      <p class="mono accent">Trade-off</p><p class="mono panel-text">{{ d.tradeoff }}</p>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{%- when "handin" -%}
+<section class="section" data-sheet="Sheet {{ p.number }} · Hand-in">
+  {% include divider.html number=num label="Hand-in and next time" %}
+  <div class="cols">
+    <div class="handin">
+      <h2 class="step__title">{{ p.handin_title | default: 'What we handed in' }}</h2>
+      <p class="soft">{{ p.handin }}</p>
+      {%- if p.handin_image -%}{% include media.html src=p.handin_image alt=p.handin_image_alt class="handin__media" %}{%- endif -%}
+    </div>
+    {%- if p.next_time -%}
+    <div class="next-time reveal">
+      <h2>Next time</h2>
+      <ol>
+        {%- for t in p.next_time -%}<li><span class="mono accent">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span>{{ t }}</span></li>{%- endfor -%}
+      </ol>
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endcase -%}
+{%- endfor -%}
+
+<section class="section section--last" id="contact" data-sheet="Sheet {{ p.number }} · Sign-off">
+  <div class="signoff-row signoff-row--even">
+    {%- assign sheet = 'Sheet ' | append: p.number | append: ' · Rev C' -%}
+    {%- assign subject = 'About ' | append: p.title -%}
+    {% include signoff.html sheet=sheet heading="Want to talk about this project?" text="Tell me what you'd change, or just say hi." primary="Email me" secondary="LinkedIn" subject=subject %}
+    {%- assign ordered = site.projects | sort: 'order' -%}
+    {%- for q in ordered -%}{%- if q.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+    {%- assign next_i = idx | plus: 1 -%}{%- assign prev_i = idx | minus: 1 -%}
+    {%- assign next_p = ordered[next_i] -%}{%- assign prev_p = ordered[prev_i] -%}
+    {%- if next_p -%}
+      {% include part-card.html project=next_p label="Next project" %}
+    {%- elsif prev_i >= 0 -%}
+      {% include part-card.html project=prev_p label="Previous project" %}
+    {%- endif -%}
+  </div>
+</section>

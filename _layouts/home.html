@@ -1,0 +1,184 @@
+---
+layout: default
+---
+{%- assign s = site.data.site -%}
+{%- assign projects = site.projects | sort: 'order' -%}
+{%- assign total = '08' -%}
+
+<section class="hero section" data-sheet="Cover · Sheet 00">
+  <p class="mono soft">{{ s.hero.kicker }}</p>
+  <div class="hero__row">
+    <div class="hero__text">
+      <h1 class="hero__title">{{ s.name }}</h1>
+      <p class="hero__headline">{{ s.hero.headline }}</p>
+      <p class="hero__sub">{{ s.hero.subline }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--ink btn--sm" href="#work">See the work ↓</a>
+        <a class="btn btn--line btn--sm" href="mailto:{{ s.email }}?subject=Hello%20Nash" data-email>Email me ↗</a>
+      </div>
+    </div>
+    <figure class="hero__card">
+      <div class="hero__portrait"><img src="{{ s.hero.image | relative_url }}" alt="{{ s.hero.image_alt }}" width="1200" height="1200" fetchpriority="high"></div>
+      <dl class="spec-table">
+        {%- for row in s.hero.title_block -%}
+        <div><dt class="mono soft">{{ row.label }}</dt><dd{% if row.accent %} class="accent"{% endif %}>{{ row.value }}</dd></div>
+        {%- endfor -%}
+      </dl>
+    </figure>
+  </div>
+</section>
+
+<section class="section" data-sheet="Sheet 01 · Legend">
+  {% include divider.html number="01 / 08" label="What I do · legend" %}
+  <div class="disciplines">
+    {%- for d in s.disciplines -%}
+    <a class="discipline card-hover reveal" href="{{ d.link | relative_url }}">
+      <span class="doto accent discipline__letter">{{ d.letter }}</span>
+      <span class="discipline__title">{{ d.title }}</span>
+      <span class="discipline__text">{{ d.text }}</span>
+      <span class="mono discipline__link">{{ d.link_label }} →</span>
+    </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="section section--featured" id="work" data-sheet="Sheet 02 · Featured">
+  {% include divider.html number="02 / 08" label="Featured sheets · start here" %}
+  {%- for p in projects -%}
+  <article class="feature reveal{% cycle '', ' feature--flip' %}">
+    <a class="feature__media" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ p.card_image | relative_url }}" alt="" loading="lazy" style="object-fit:{{ p.card_fit | default: 'cover' }}">
+    </a>
+    <div class="feature__text">
+      <p class="feature__kicker"><span class="doto accent">{{ p.number }}</span><span class="mono soft">{{ p.category }}</span></p>
+      <h2 class="feature__title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+      <p class="feature__summary">{{ p.summary }}</p>
+      <dl class="meta">
+        <div><dt class="mono soft">Role</dt><dd>{{ p.role_short }}</dd></div>
+        <div><dt class="mono soft">Team</dt><dd>{{ p.team_size }}</dd></div>
+        <div><dt class="mono soft">Module</dt><dd>{{ p.module_short }}</dd></div>
+      </dl>
+      <a class="link-accent" href="{{ p.url | relative_url }}">Open sheet →</a>
+    </div>
+  </article>
+  {%- endfor -%}
+</section>
+
+<section class="section" data-sheet="Sheet 03 · Index">
+  {% include divider.html number="03 / 08" label="Drawing index · every sheet" %}
+  <div class="index" role="table" aria-label="Every project">
+    <div class="index__row index__head mono soft" role="row">
+      <span role="columnheader">No.</span><span role="columnheader">Title</span><span role="columnheader">Discipline</span><span role="columnheader">Module</span><span role="columnheader">Year</span><span></span>
+    </div>
+    {%- for p in projects -%}
+    <a class="index__row" role="row" href="{{ p.url | relative_url }}" data-thumb="{{ p.card_image | relative_url }}">
+      <span class="doto accent" role="cell">{{ p.number }}</span>
+      <span class="index__title" role="cell">{{ p.title }}</span>
+      <span class="soft" role="cell">{{ p.index_category }}</span>
+      <span class="soft" role="cell">{{ p.index_module }}</span>
+      <span class="soft" role="cell">{{ p.year }}</span>
+      <span class="index__arrow" aria-hidden="true">→</span>
+    </a>
+    {%- endfor -%}
+  </div>
+  <img class="index__thumb" data-thumb-float alt="" aria-hidden="true">
+</section>
+
+<section class="section" id="showreel" data-sheet="Sheet 04 · Showreel">
+  {% include divider.html number="04 / 08" label="Showreel · on camera" %}
+  <div class="reel">
+    <div class="reel__player">
+      <video data-reel src="{{ s.showreel.video | relative_url }}" poster="{{ s.showreel.poster | relative_url }}" preload="none" playsinline></video>
+      <button class="reel__play" type="button" data-reel-play aria-label="Play the showreel">
+        <span class="reel__play-icon" aria-hidden="true">▶</span><span class="mono">Play reel · 1:20</span>
+      </button>
+    </div>
+    <div class="reel__side">
+      <h2 class="reel__title">{{ s.showreel.title }}</h2>
+      <p class="soft">{{ s.showreel.intro }}</p>
+      <ol class="chapters">
+        {%- for c in s.showreel.chapters -%}
+        {%- assign m = c.time | divided_by: 60 -%}{%- assign sec = c.time | modulo: 60 | prepend: '00' | slice: -2, 2 -%}
+        <li><button type="button" data-seek="{{ c.time }}"><span class="mono accent">{{ m }}:{{ sec }}</span><span class="chapters__label">{{ c.label }}</span>{% if c.role %}<span class="mono soft">{{ c.role }}</span>{% endif %}</button></li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hosting" data-sheet="Sheet 05 · On the mic">
+  {% include divider.html number="05 / 08" label="On the mic · emcee and host" %}
+  <p class="section__intro">{{ s.emcee_intro }}</p>
+  <div class="register" role="table" aria-label="Hosting and emcee work">
+    <div class="register__row register__head mono soft" role="row">
+      <span role="columnheader">No.</span><span role="columnheader">Event</span><span role="columnheader">Role</span><span role="columnheader">Where</span><span role="columnheader">When</span>
+    </div>
+    {%- for g in site.data.emcee -%}
+    <div class="register__row reveal" role="row">
+      <span class="doto accent" role="cell">MC-{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+      <span role="cell"><strong>{{ g.event }}</strong><small class="mono soft">{{ g.host_org }}</small></span>
+      <span role="cell">{{ g.role }}</span>
+      <span class="soft" role="cell">{{ g.where }}</span>
+      <span class="soft" role="cell">{{ g.when }}</span>
+    </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="section" id="feed" data-sheet="Sheet 06 · Feed">
+  {% include divider.html number="06 / 08" label="On the feed · social content" %}
+  <p class="section__intro">{{ s.feed_intro }}</p>
+  <div class="feed-tools" role="toolbar" aria-label="Filter posts">
+    <div class="chips" data-feed-filters>
+      <button type="button" class="chip" data-team="all" aria-pressed="true">All <span>{{ site.data.feed | size }}</span></button>
+      {%- for t in site.data.teams -%}
+      {%- assign c = site.data.feed | where: 'team', t[0] | size -%}
+      {%- if c > 0 -%}<button type="button" class="chip" data-team="{{ t[0] }}" aria-pressed="false">{{ t[1] }} <span>{{ c }}</span></button>{%- endif -%}
+      {%- endfor -%}
+    </div>
+    <label class="switch mono"><input type="checkbox" data-feed-reels> Reels only</label>
+  </div>
+  <div class="feed" data-feed>
+    {%- for p in site.data.feed -%}
+    {%- capture roles -%}{%- for r in p.roles -%}{%- if forloop.first -%}{{ r }}{%- else -%}, {{ r | downcase }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    <article class="tile{% unless p.featured %} tile--extra{% endunless %}" data-team="{{ p.team }}" data-type="{{ p.type }}" data-index="{{ forloop.index0 }}">
+      <button class="tile__media" type="button" data-open-post="{{ forloop.index0 }}" aria-label="Open {{ p.title | escape }}">
+        <img src="{{ '/assets/img/feed/' | append: p.id | append: '-tile.jpg' | relative_url }}" alt="" loading="lazy">
+        {%- if p.type == 'reel' -%}<span class="tile__badge mono">▶ Reel</span>{%- elsif p.slides > 1 -%}<span class="tile__badge mono">1 / {{ p.slides }}</span>{%- endif -%}
+      </button>
+      <p class="mono soft">{{ p.account }} · {{ p.date }}</p>
+      <h3 class="tile__title">{{ p.title }}</h3>
+      <p class="mono soft">{{ roles }}</p>
+      {%- if p.instagram -%}<a class="link-accent tile__link" href="{{ p.instagram }}" target="_blank" rel="noopener">View on Instagram ↗</a>{%- endif -%}
+    </article>
+    {%- endfor -%}
+  </div>
+  <button class="btn btn--line feed__more" type="button" data-feed-more aria-expanded="false">Show all {{ site.data.feed | size }} posts</button>
+  <script type="application/json" data-feed-json>{{ site.data.feed | jsonify }}</script>
+</section>
+
+<section class="section" id="about" data-sheet="Sheet 07 · About">
+  {% include divider.html number="07 / 08" label="About the designer" %}
+  <div class="about">
+    <div class="about__photo reveal"><img src="{{ s.about.image | relative_url }}" alt="{{ s.about.image_alt }}" loading="lazy"></div>
+    <div class="about__text">
+      <h2 class="about__heading">{{ s.about.heading }}</h2>
+      <p class="mono soft">How I work</p>
+      <ol class="about__steps">
+        {%- for step in s.about.how_i_work -%}<li>{{ step }}</li>{%- endfor -%}
+      </ol>
+      <dl class="meta meta--roomy">
+        {%- for t in s.about.tools -%}<div><dt class="mono soft">{{ t.label }}</dt><dd>{{ t.value }}</dd></div>{%- endfor -%}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section--last" id="contact" data-sheet="Sheet 08 · Sign-off">
+  {% include divider.html number="08 / 08" label="Contact · sign-off" %}
+  <div class="signoff-row">
+    {% include signoff.html sheet="Sheet 00 · Rev C" heading=s.signoff.heading text=s.signoff.text primary="Approve · email me" secondary="Request changes · LinkedIn" subject="A brief for Nash" %}
+    {%- assign first = projects | first -%}
+    {% include part-card.html project=first label="Start here" note="Open sheet NC-01" %}
+  </div>
+</section>

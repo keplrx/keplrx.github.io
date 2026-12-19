@@ -1,0 +1,7 @@
+{%- assign p = include.project -%}
+<a class="part-card" href="{{ p.url | relative_url }}">
+  <span class="part-card__head"><span class="doto accent">{{ p.number }}</span><span class="mono">{{ include.label }}</span></span>
+  <span class="part-card__media"><img src="{{ p.card_image | relative_url }}" alt="" loading="lazy" style="object-fit:{{ p.card_fit | default: 'cover' }}"></span>
+  <span class="part-card__title">{{ p.title }}</span>
+  <span class="part-card__note"><i class="badge">1</i><span class="mono">{{ include.note | default: p.tagline }}</span></span>
+</a>

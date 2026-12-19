@@ -391,8 +391,13 @@ a.index__row:hover .index__arrow { transform: translateX(6px); color: var(--acce
   .hero__title { font-size: 96px; }
   .hero__headline { font-size: 22px; }
   .hero__sub { font-size: 16px; }
-  .hero__card { max-width: none; }
-  .hero__portrait { height: 300px; }
+  .hero__card { max-width: none; display: grid; grid-template-columns: 112px 1fr; }
+  .hero__portrait { height: 100%; min-height: 150px; border-radius: 0; border-right: 1px solid var(--ink); }
+  .hero__portrait img { object-position: 50% 20%; }
+  .spec-table > div { padding: 7px 10px; gap: 10px; }
+  .spec-table > div:first-child { border-top: 0; }
+  .spec-table dt { width: 64px; font-size: 9px; }
+  .spec-table dd { font-size: 13px; }
   .disciplines { flex-direction: column; }
   .discipline { min-width: 0; }
   .feature__title { font-size: 36px; }

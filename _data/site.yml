@@ -6,23 +6,21 @@ linkedin: https://www.linkedin.com/in/nash-madrid/
 status: Open to new projects
 
 hero:
-  kicker: Cover sheet · Drawing set 2026 · Rev A
-  headline: Product designer. I design objects, and the screens and services that go with them.
-  subline: Experience & Product Design at Singapore Polytechnic.
+  kicker: Product designer · Singapore
+  headline: I design objects, and the screens and services that go with them.
+  lead: "I'm studying Experience & Product Design at Singapore Polytechnic. I care about things people actually use, so I test early with real people and keep cutting until it feels simple."
   image: /assets/img/nash-headshot.jpg
   image_alt: Portrait of Nash
-  title_block:
-    - label: Designer
-      value: Nash
-    - label: Discipline
-      value: Experience & product design
+  facts:
+    - label: Studying
+      value: Experience & Product Design, Singapore Polytechnic
+    - label: Focus
+      value: Physical products and the apps that go with them
+    - label: Also
+      value: Emcee, host and on-camera talent
     - label: Status
       value: Open to new projects
       accent: true
-    - label: Based
-      value: Singapore
-    - label: Sheets
-      value: 00 to 02
 
 disciplines:
   - letter: P
@@ -93,6 +91,6 @@ about:
       value: Flutter, web
 
 signoff:
-  heading: Got a brief? Let us draw it up.
-  text: Approve sends an email, Request changes opens LinkedIn.
+  heading: Got a brief? Let's draw it up.
+  text: Internships, freelance, or a stage that needs a host. Email is quickest.
   checked_by: Your company

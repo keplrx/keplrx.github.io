@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- assign page_title = site.title -%}
+  {%- assign page_title = site.title | append: ' · Product designer' -%}
   {%- if page.title and page.layout != 'home' -%}{%- assign page_title = page.title | append: ' · ' | append: site.title -%}{%- endif -%}
   {%- assign page_desc = page.search_description | default: page.description | default: site.description -%}
   {%- assign page_img = page.header_image | default: site.data.site.hero.image -%}
@@ -26,32 +26,12 @@
 </head>
 <body class="page-{{ page.layout }}">
   <a class="skip mono" href="#main">Skip to content</a>
-  <div class="frame">
-    <div class="zone-ruler" aria-hidden="true">
-      {%- for n in (1..6) -%}<span>{{ n }}</span>{%- endfor -%}
-      <i class="zone-ruler__progress" data-progress></i>
-    </div>
-    <div class="zone-letters" aria-hidden="true">
-      {%- assign letters = "A,B,C,D,E,F,G,H,I,J,K,L" | split: "," -%}
-      {%- for l in letters -%}<span>{{ l }}</span>{%- endfor -%}
-    </div>
-    <div class="sheet">
-      <div class="guides" aria-hidden="true">{%- for n in (1..12) -%}<i></i>{%- endfor -%}</div>
-      {%- assign sheet_label = page.sheet_label -%}
-      {%- assign footer_sheet = page.footer_sheet -%}
-      {%- if page.collection == 'projects' -%}
-        {%- assign all_projects = site.projects | sort: 'order' -%}
-        {%- assign last_project = all_projects | last -%}
-        {%- assign sheet_label = 'Sheet ' | append: page.number | append: ' · Rev C' -%}
-        {%- assign footer_sheet = 'Sheet ' | append: page.number | append: ' of ' | append: last_project.number -%}
-      {%- endif -%}
-      {% include nav.html sheet=sheet_label %}
-      <main id="main">
-        {{ content }}
-      </main>
-      {% include footer.html sheet=footer_sheet top_label=page.top_label %}
-    </div>
-  </div>
+  <div class="guides" aria-hidden="true"><div class="wrap guides__cols">{%- for n in (1..12) -%}<i></i>{%- endfor -%}</div></div>
+  {% include nav.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
 
   <dialog class="viewer" data-viewer aria-label="Viewer">
     <div class="viewer__card">
